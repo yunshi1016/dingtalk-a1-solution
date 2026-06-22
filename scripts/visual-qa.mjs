@@ -80,6 +80,20 @@ for (let index = 0; index < 5; index += 1) await page.keyboard.press("ArrowRight
 await page.waitForTimeout(350);
 await page.screenshot({ path: "qa/screens/mobile-product.png", fullPage: true });
 
+const mobileValuePages = [];
+for (const name of ["management-value", "sales-value"]) {
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: `qa/screens/mobile-${name}.png`, fullPage: true });
+  mobileValuePages.push(await page.evaluate(() => ({
+    bodyWidth: document.body.scrollWidth,
+    viewportWidth: window.innerWidth,
+    badImages: [...document.images]
+      .filter((image) => !image.complete || image.naturalWidth === 0)
+      .map((image) => image.alt || image.src),
+  })));
+}
+
 console.log(JSON.stringify({
   slides,
   consoleErrors,
@@ -88,6 +102,7 @@ console.log(JSON.stringify({
   overviewItems,
   externalLinks,
   mobileCoverOverflow,
+  mobileValuePages,
 }, null, 2));
 
 await browser.close();

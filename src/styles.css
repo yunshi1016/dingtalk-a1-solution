@@ -756,10 +756,14 @@ p {
 }
 
 .minutes-main-visual {
-  height: 82%;
+  width: 100%;
+  height: auto;
   min-height: 0;
+  aspect-ratio: 3132 / 1882;
+  overflow: hidden;
+  border: 1px solid rgba(91, 72, 145, 0.14);
   border-radius: var(--radius);
-  background: #f0eef8;
+  background: transparent;
   box-shadow: var(--shadow-media);
 }
 
@@ -841,8 +845,15 @@ p {
 }
 
 .table-sync-visual {
-  height: 88%;
+  width: 100%;
+  height: auto;
   min-height: 0;
+  aspect-ratio: 3420 / 1728;
+  overflow: hidden;
+  border: 1px solid rgba(91, 72, 145, 0.14);
+  border-radius: var(--radius);
+  background: transparent;
+  box-shadow: var(--shadow-media);
 }
 
 .table-boundary {
@@ -852,6 +863,161 @@ p {
   margin: 0;
   color: #80788f;
   font-size: clamp(9px, 0.75vw, 12px);
+}
+
+/* Condensed value proof */
+.value-heading {
+  margin-top: clamp(24px, 2.5vw, 38px);
+}
+
+.value-heading h2 {
+  font-size: clamp(31px, 3.25vw, 48px);
+}
+
+.management-value-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.5fr);
+  align-items: stretch;
+  gap: clamp(14px, 1.7vw, 26px);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 2.68 / 1;
+  margin-top: clamp(14px, 1.6vw, 22px);
+}
+
+.dashboard-visual,
+.manager-insight-visual,
+.sales-notification-visual {
+  overflow: hidden;
+  border: 1px solid rgba(91, 72, 145, 0.16);
+  border-radius: var(--radius);
+  background: #f0eef8;
+  box-shadow: var(--shadow-media);
+}
+
+.dashboard-visual {
+  aspect-ratio: 3420 / 1728;
+}
+
+.dashboard-visual img,
+.manager-insight-visual img,
+.sales-notification-visual img {
+  object-fit: contain;
+}
+
+.management-insight-panel {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  gap: 12px;
+}
+
+.manager-insight-visual {
+  min-height: 0;
+}
+
+.value-points {
+  display: grid;
+  gap: 7px;
+}
+
+.value-points > div {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.value-points b {
+  color: var(--accent-deep);
+  font-size: 12px;
+}
+
+.value-points span {
+  color: var(--muted);
+  font-size: clamp(9px, 0.7vw, 11px);
+  line-height: 1.4;
+}
+
+.sales-value-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.62fr) minmax(0, 1.38fr);
+  align-items: center;
+  gap: clamp(34px, 5vw, 78px);
+  height: calc(100% - 34px);
+}
+
+.sales-notification-visual {
+  height: 88%;
+  min-height: 0;
+}
+
+.sales-value-copy h2 {
+  font-size: clamp(34px, 3.8vw, 56px);
+}
+
+.action-chain {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(24px, 2.5vw, 38px);
+}
+
+.action-chain > div {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 13px;
+  min-height: 58px;
+}
+
+.action-chain b {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--accent);
+  font-size: 12px;
+  place-items: center;
+}
+
+.action-chain span {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: clamp(11px, 0.9vw, 14px);
+}
+
+.action-chain strong {
+  color: var(--ink);
+  font-size: clamp(15px, 1.2vw, 19px);
+}
+
+.guardrails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(22px, 2.4vw, 34px);
+}
+
+.guardrails span {
+  padding: 8px 11px;
+  border: 1px solid #d6cdea;
+  border-radius: 10px;
+  color: var(--accent-deep);
+  background: #f2eefb;
+  font-size: clamp(10px, 0.76vw, 12px);
+  font-weight: 700;
 }
 
 /* Roles */
@@ -1457,9 +1623,15 @@ p {
   .roles-layout,
   .governance-layout,
   .metrics-layout,
+  .management-value-layout,
+  .sales-value-layout,
   .close-layout {
     grid-template-columns: 1fr;
     height: auto;
+  }
+
+  .management-value-layout {
+    aspect-ratio: auto;
   }
 
   .cover-layout {
@@ -1536,6 +1708,8 @@ p {
   .roles-layout,
   .governance-layout,
   .metrics-layout,
+  .management-value-layout,
+  .sales-value-layout,
   .close-layout {
     gap: 30px;
     margin-top: 48px;
@@ -1546,6 +1720,33 @@ p {
   .table-sync-visual {
     height: auto;
     min-height: 260px;
+  }
+
+  .table-sync-visual {
+    min-height: 0;
+  }
+
+  .minutes-main-visual {
+    min-height: 0;
+  }
+
+  .dashboard-visual {
+    min-height: 220px;
+  }
+
+  .management-insight-panel {
+    grid-template-rows: auto auto;
+  }
+
+  .manager-insight-visual,
+  .sales-notification-visual {
+    height: auto;
+    min-height: 360px;
+  }
+
+  .action-chain span {
+    grid-template-columns: 1fr;
+    gap: 5px;
   }
 
   .data-fields,

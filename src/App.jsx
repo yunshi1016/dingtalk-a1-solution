@@ -9,8 +9,11 @@ const ASSETS = {
   brand: assetUrl("dingtalk-ai-work.png"),
   a1Hero: assetUrl("a1-hero.png"),
   a1Capabilities: assetUrl("a1-capabilities.png"),
-  tableSync: assetUrl("a1-table-sync.png"),
-  minutesProduct: assetUrl("minutes-product.png"),
+  minutesProduct: assetUrl("ai-minutes-real.png"),
+  tableSync: assetUrl("ai-table-real.png"),
+  salesDashboard: assetUrl("sales-dashboard-real.png"),
+  managerInsight: assetUrl("manager-insight-push.png"),
+  salesNotification: assetUrl("sales-visit-notification.png"),
 };
 
 function Visual({ src, alt, className = "" }) {
@@ -205,7 +208,7 @@ const slides = [
           <Visual
             className="minutes-main-visual"
             src={ASSETS.minutesProduct}
-            alt="钉钉 AI 听记的转写、纪要、待办与多语言产品界面"
+            alt="钉钉 AI 听记转写原文并生成可视化 AI 纪要的真实界面"
           />
           <div className="minutes-copy">
             <p className="eyebrow">AI 听记</p>
@@ -226,7 +229,7 @@ const slides = [
     duration: "1 分 20 秒",
     notes:
       "单篇纪要解决个人复盘，AI 表格解决团队经营。把 AI 小助理的分析结果同步到表格后，可以围绕客户、拜访、机会、异议、待办和责任人形成统一视图。字段、自动化和外部系统同步需要按企业版本与数据条件配置。",
-    transition: "当数据进入同一张表，三类角色会获得不同但一致的价值。",
+    transition: "当数据进入同一张表，管理者就能从单次记录看见团队趋势。",
     content: (
       <Slide className="slide-table">
         <BrandHeader label="结构化沉淀" />
@@ -248,7 +251,7 @@ const slides = [
           <Visual
             className="table-sync-visual"
             src={ASSETS.tableSync}
-            alt="DingTalk A1 的 AI 小助理分析结果同步至 AI 表格"
+            alt="AI 表格汇总客户信息、购买意愿与购买概率的真实界面"
           />
         </div>
         <p className="table-boundary">同步范围、字段映射与外部 CRM 集成方式需在试点中确认</p>
@@ -256,168 +259,69 @@ const slides = [
     ),
   },
   {
-    title: "同一份客户事实，支撑三类角色协同",
+    title: "管理者从结果复盘转向过程洞察",
     duration: "1 分 30 秒",
     notes:
-      "这不是给销售增加一个填报工具。销售少做重复记录，主管获得可复盘的真实素材，客户成功接手完整上下文。三类角色围绕同一份客户事实工作，才有可能把个人提效传导成组织结果。",
-    transition: "接下来把这三类角色放进完整流程，看每一步如何衔接。",
+      "当拜访记录持续进入 AI 表格，管理者看到的不再只是月底结果。仪表盘把听记总数、赢单率、销售能力和客户购买概率放在同一视图中，洞察推送再主动指出团队趋势、能力短板和需要介入的客户。截图中的数值来自演示环境，只用于说明分析与推送形态，不代表客户收益承诺。",
+    transition: "组织洞察要形成结果，还必须回到每一次销售行动。",
     content: (
-      <Slide className="slide-roles">
-        <BrandHeader label="角色价值" />
-        <div className="roles-heading">
-          <p className="eyebrow">不是增加填报，而是减少信息损耗</p>
-          <h2>同一份客户事实，<br />支撑三类角色协同</h2>
+      <Slide className="slide-management-value">
+        <BrandHeader label="组织经营洞察" />
+        <div className="value-heading">
+          <p className="eyebrow">从月末复盘走向过程管理</p>
+          <h2>管理者看见趋势，<br />也收到需要介入的信号</h2>
         </div>
-        <div className="roles-layout">
-          <article className="role-manager">
-            <span>销售主管</span>
-            <h3>看见真实过程，进行针对性辅导</h3>
-            <p>按客户、成员与机会阶段查看沟通事实，识别共性异议、优秀实践和需要介入的风险。</p>
-            <div><b>管理变化</b><span>从听汇报，转向基于原文和结构化数据复盘</span></div>
-          </article>
-          <div className="role-pair">
-            <article>
-              <span>销售专员</span>
-              <h3>减少补录，聚焦下一次推进</h3>
-              <p>快速确认纪要、客户需求和待办，让节省的时间回到客户沟通。</p>
-            </article>
-            <article>
-              <span>客户成功</span>
-              <h3>带着上下文接手客户</h3>
-              <p>接收完整历史和关键承诺，降低交接失真与服务断层。</p>
-            </article>
+        <div className="management-value-layout">
+          <Visual
+            className="dashboard-visual"
+            src={ASSETS.salesDashboard}
+            alt="销售管理仪表盘展示听记总数、赢单率、销售得分和客户购买概率"
+          />
+          <div className="management-insight-panel">
+            <Visual
+              className="manager-insight-visual"
+              src={ASSETS.managerInsight}
+              alt="AI 销管机器人推送团队趋势、能力差距与客户转化洞察"
+            />
+            <div className="value-points">
+              <div><b>看趋势</b><span>统一观察团队活跃、能力表现与客户机会</span></div>
+              <div><b>推洞察</b><span>主动提醒能力短板、异常波动和介入重点</span></div>
+            </div>
           </div>
         </div>
       </Slide>
     ),
   },
   {
-    title: "一次拜访在当天完成记录、复核与推进",
-    duration: "1 分 30 秒",
-    notes:
-      "目标流程强调当天闭环。沟通结束后先生成转写和纪要，销售复核关键事实，再同步到 AI 表格，系统或负责人创建跟进动作，主管按规则查看需要介入的机会。识别错误、敏感内容或字段缺失时，不自动进入正式经营数据。",
-    transition: "流程能跑通之后，还需要用权限、复核和数据规则把它管住。",
-    content: (
-      <Slide className="slide-process">
-        <BrandHeader label="目标流程" />
-        <div className="process-heading">
-          <p className="eyebrow">当天闭环</p>
-          <h2>一次拜访，完成记录、复核与推进</h2>
-        </div>
-        <div className="process-line">
-          {[
-            ["客户沟通", "A1 记录现场"],
-            ["内容生成", "AI 听记转写与纪要"],
-            ["人工复核", "确认需求、风险与承诺"],
-            ["数据入表", "关联客户与销售机会"],
-            ["协同推进", "创建待办、辅导与交接"],
-          ].map(([name, detail], index) => (
-            <article key={name} style={{ "--process": index }}>
-              <span>{index + 1}</span>
-              <h3>{name}</h3>
-              <p>{detail}</p>
-            </article>
-          ))}
-        </div>
-        <div className="exception-band">
-          <span>异常不自动放行</span>
-          <b>识别错误</b><i />
-          <b>敏感内容</b><i />
-          <b>字段缺失</b><i />
-          <strong>回到人工复核</strong>
-        </div>
-      </Slide>
-    ),
-  },
-  {
-    title: "AI 给建议，人对客户事实和决策负责",
+    title: "拜访结束后，洞察直接回到销售行动",
     duration: "1 分 20 秒",
     notes:
-      "方案必须守住四个边界。第一，AI 生成内容要能回到原文核对。第二，客户数据按角色授权。第三，字段和口径要由业务负责人定义。第四，外部 CRM 或知识库的同步必须明确接口、失败处理和审计要求。",
-    transition: "有了边界之后，实施应从小范围验证开始，而不是一次性铺开。",
+      "销售在拜访结束后收到针对本次沟通的评估通知，包括赢单概率、采购预算、需求痛点、决策力和时间紧迫性等线索。销售先回到原声核对，再据此调整下一次跟进。AI 提供建议，人仍对客户事实、敏感信息和最终判断负责。试点只验证记录质量、跟进动作和管理介入是否改善，不直接把机会推进归因给 AI。",
+    transition: "因此，下一步不是一次性铺开，而是用一个团队验证完整闭环。",
     content: (
-      <Slide className="slide-governance">
-        <BrandHeader label="人机协作与治理" />
-        <div className="governance-layout">
-          <div className="governance-copy">
-            <p className="eyebrow">人的判断不外包</p>
-            <h2>AI 给建议，<br />人对客户事实和决策负责</h2>
-            <blockquote>能生成，不等于可以直接进入经营数据。</blockquote>
-          </div>
-          <div className="governance-matrix">
-            {[
-              ["可追溯", "纪要、洞察与待办能够回到原始沟通核对"],
-              ["分角色授权", "销售、主管、客户成功按职责查看和处理数据"],
-              ["统一口径", "客户、机会、风险与行动字段由业务负责人定义"],
-              ["集成可控", "外部系统同步设置权限、失败处理和审计记录"],
-            ].map(([name, detail]) => (
-              <div key={name}><b>{name}</b><span>{detail}</span></div>
-            ))}
-          </div>
-        </div>
-        <p className="governance-note">数据留存、隐私告知和录音使用范围需按企业制度与适用规则确认</p>
-      </Slide>
-    ),
-  },
-  {
-    title: "四个阶段，把单点工具变成经营机制",
-    duration: "1 分 30 秒",
-    notes:
-      "实施沿用原方案的四阶段思路，但每一阶段都设置明确出口。先验证记录和纪要质量，再试点自动汇总和客户关联，之后推广周日报与管理复盘，最后再考虑知识库、外部系统和更深的分析应用。",
-    transition: "每一阶段都要用可观测指标判断是否继续投入。",
-    content: (
-      <Slide className="slide-roadmap">
-        <BrandHeader label="实施路线" />
-        <div className="roadmap-heading">
-          <p className="eyebrow">验证后扩展</p>
-          <h2>四个阶段，把单点工具变成经营机制</h2>
-        </div>
-        <div className="roadmap-grid">
-          {[
-            ["验证", "记录与纪要", "确认场景、录音可用性、纪要质量与人工复核流程", "可用记录与复核规则"],
-            ["试点", "自动汇总", "同步 AI 表格，关联客户、拜访、机会和责任人", "团队经营视图"],
-            ["推广", "管理复盘", "形成销售周日报、辅导机制和跨团队交接", "标准流程与运营责任"],
-            ["优化", "数据资产", "按需接入知识库、CRM 与专项分析", "持续反馈与优化闭环"],
-          ].map(([stage, name, detail, output], index) => (
-            <article key={stage} style={{ "--roadmap": index }}>
-              <span>{stage}</span>
-              <h3>{name}</h3>
-              <p>{detail}</p>
-              <div><b>阶段交付</b><strong>{output}</strong></div>
-            </article>
-          ))}
-        </div>
-        <p className="roadmap-rule">上一阶段未达到验收门槛，不扩大范围</p>
-      </Slide>
-    ),
-  },
-  {
-    title: "先记录基线，再判断价值是否发生",
-    duration: "1 分 20 秒",
-    notes:
-      "当前没有客户基线，因此不承诺固定提效比例。试点前记录会后补录时间、纪要完整性、跟进动作按时完成情况、主管复盘覆盖和交接完整度。试点结束后用同一口径比较变化，并结合一线访谈判断体验。",
-    transition: "最后把需要共同确认的试点决策收敛下来。",
-    content: (
-      <Slide className="slide-metrics">
-        <BrandHeader label="价值验收" />
-        <div className="metrics-layout">
-          <div className="metrics-copy">
-            <p className="eyebrow">不预设收益数字</p>
-            <h2>先记录基线，<br />再判断价值是否发生</h2>
-            <p>同一批试点人员、同一类沟通场景、同一统计周期前后对比。</p>
-          </div>
-          <div className="metrics-list">
-            {[
-              ["一线效率", "每次沟通后的手工整理时间"],
-              ["内容质量", "关键需求、异议、承诺与待办的完整度"],
-              ["管理动作", "主管复盘覆盖、辅导频次与介入时效"],
-              ["协同结果", "跟进按时完成与客户交接完整度"],
-            ].map(([name, detail]) => (
-              <div key={name}><b>{name}</b><span>{detail}</span><i>试点前后同口径比较</i></div>
-            ))}
+      <Slide className="slide-sales-value">
+        <BrandHeader label="一线行动闭环" />
+        <div className="sales-value-layout">
+          <Visual
+            className="sales-notification-visual"
+            src={ASSETS.salesNotification}
+            alt="销售拜访结束后收到 AI 销售评估报告与跟进洞察通知"
+          />
+          <div className="sales-value-copy">
+            <p className="eyebrow">拜访结束，建议即达</p>
+            <h2>洞察直接回到<br />下一次销售行动</h2>
+            <div className="action-chain" aria-label="行动闭环">
+              <div><b>1</b><span><strong>即时评估</strong>识别需求、预算、决策与紧迫性</span></div>
+              <div><b>2</b><span><strong>回看原声</strong>销售核对客户事实与关键判断</span></div>
+              <div><b>3</b><span><strong>推进跟进</strong>把建议转成责任人和下一步动作</span></div>
+            </div>
+            <div className="guardrails">
+              <span>人工复核</span>
+              <span>分角色授权</span>
+              <span>试点前后同口径验证</span>
+            </div>
           </div>
         </div>
-        <p className="metrics-boundary">销售机会推进受多因素影响，本方案只验证可观测的传导机制，不把相关性直接写成因果。</p>
       </Slide>
     ),
   },
